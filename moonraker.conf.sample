@@ -1,0 +1,27 @@
+# Klipper AI Vision - Sample Configuration
+# Add this section to your moonraker.conf file
+
+[update_manager klipper_ai_vision]
+type: git_repo
+primary_branch: main
+path: ~/klipper-ai-vision
+origin: https://github.com/torcu/klipper-ai-vision.git
+managed_services: moonraker
+install_script: install.sh
+
+[vision_check]
+# Required: Your Groq API key (get from https://console.groq.com/keys)
+groq_api_key: your_groq_api_key_here
+
+# Optional: Telegram configuration for notifications
+telegram_bot_token: your_telegram_bot_token_here
+telegram_chat_id: your_telegram_chat_id_here
+
+# Camera configuration
+camera_url: http://localhost/webcam/?action=snapshot
+
+# Vision check settings
+enabled: True
+sensitivity: medium  # Options: low, medium, high
+check_interval: 600  # Check interval in seconds (600 = 10 minutes)
+pause_on_failure: True  # Whether to pause print when failure detected
